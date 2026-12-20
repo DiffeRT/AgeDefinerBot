@@ -36,7 +36,7 @@ public class AgeProvider {
         atp.setToken(token, aiConfig.getExpression(0), aiConfig.getDescription(0));
     }
 
-    public static String doParsingAndCalc(String userID, String message) throws ParseException {
+    public static String doParsingAndCalc(String userID, String message, String timeZone) throws ParseException {
         AgeInputContainer aiInputs = AgeInputParser.parseInputs(message);
         AgeOutputContainer aiOutputs = new AgeOutputContainer();
         AgeTokenProvider atp = new AgeTokenProvider(userID);
@@ -45,7 +45,7 @@ public class AgeProvider {
         for (int i = 0; i < aiInputs.getSize(); i++) {
             String exprLine = aiInputs.getExpression(i);
 
-            LexemeAnalyser lexemeAnalyser = new LexemeAnalyser(userID);
+            LexemeAnalyser lexemeAnalyser = new LexemeAnalyser(userID, timeZone);
             List<LexemeAnalyser.Lexeme> lexemes = lexemeAnalyser.lexemeAnalyze(exprLine);
             LexemeAnalyser.LexemeBuffer lexemeBuffer = new LexemeAnalyser.LexemeBuffer(lexemes);
             String evalResult = lexemeAnalyser.expression(lexemeBuffer).toString();
@@ -86,10 +86,11 @@ public class AgeProvider {
         }
     }
 
-    public static String startCommandReply() {
+    public static String startCommandReply(String timeZone) {
         String neoAge = "???";
         try {
-            neoAge = AgeDefiner.Age(new SimpleDateFormat("dd.MM.yyyy").parse("02.09.1964")).toString();
+            AgeDefiner ageDefiner = new AgeDefiner(timeZone);
+            neoAge = ageDefiner.Age(new SimpleDateFormat("dd.MM.yyyy").parse("02.09.1964")).toString();
         } catch (ParseException e) {
             e.printStackTrace();
         }

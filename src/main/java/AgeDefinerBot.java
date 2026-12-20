@@ -11,6 +11,7 @@ public class AgeDefinerBot extends TelegramLongPollingBot {
 
     private final String BOT_USER_NAME;
     private final String BOT_TOKEN;
+    private final String BASE_TIME_ZONE;
     private final AgeDeleteProvider deleteProvider;
 
     public AgeDefinerBot() {
@@ -22,6 +23,7 @@ public class AgeDefinerBot extends TelegramLongPollingBot {
         }
         BOT_USER_NAME = props.getProperty("BOT_USER_NAME");
         BOT_TOKEN = props.getProperty("BOT_TOKEN");
+        BASE_TIME_ZONE = props.getProperty("BASE_TIME_ZONE");
         deleteProvider = new AgeDeleteProvider();
     }
 
@@ -43,7 +45,7 @@ public class AgeDefinerBot extends TelegramLongPollingBot {
         String reply;
 
         if (Commands.isCommand(Commands.START, message)) {
-            reply = AgeProvider.startCommandReply();
+            reply = AgeProvider.startCommandReply(BASE_TIME_ZONE);
             sendMessage(chatID, reply, true);
         }
         else if (Commands.isCommand(Commands.CONFIG_ALIAS_DELETE, message) || deleteProvider.waitingConfirmation(userID)) {
@@ -85,7 +87,7 @@ public class AgeDefinerBot extends TelegramLongPollingBot {
         else {
             //doParsing and reply
             try {
-                reply = AgeProvider.doParsingAndCalc(userID, message);
+                reply = AgeProvider.doParsingAndCalc(userID, message, BASE_TIME_ZONE);
             } catch (ParseException e) {
                 e.printStackTrace();
                 reply = e.getMessage();

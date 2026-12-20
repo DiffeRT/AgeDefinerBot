@@ -4,7 +4,8 @@ public class AgeDuration {
     private final int y, m, d;
 
     public AgeDuration(int years, int months, int days, boolean isNegative) {
-        this.isNegative = isNegative;
+        //Resolve "-0" issue
+        this.isNegative = (years != 0 || months != 0 || days != 0) && isNegative;
         this.y = years;
         this.m = months;
         this.d = days;
