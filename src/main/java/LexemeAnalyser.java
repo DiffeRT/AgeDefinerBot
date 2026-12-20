@@ -12,6 +12,7 @@ public class LexemeAnalyser {
 //    date       : DD.MM.YYYY
 
     private final String userID;
+    private final String timeZone;
 
     public enum LexemeType {
         LEFT_BRACKET, RIGHT_BRACKET,
@@ -61,8 +62,9 @@ public class LexemeAnalyser {
         }
     }
 
-    public LexemeAnalyser(String userID) {
+    public LexemeAnalyser(String userID, String timeZone) {
         this.userID = userID;
+        this.timeZone = timeZone;
     }
 
     public List<Lexeme> lexemeAnalyze(String expText) {
@@ -181,6 +183,7 @@ public class LexemeAnalyser {
     public AgeDuration func(LexemeBuffer lexemes) throws ParseException {
         String name = lexemes.next().value;
         AgeDuration result = null;
+        AgeDefiner ageDefiner = new AgeDefiner(timeZone);
 
         if ("age".equals(name)) {
             Lexeme funcBeg = lexemes.next();
@@ -189,7 +192,7 @@ public class LexemeAnalyser {
             if (funcBeg.type != LexemeType.LEFT_BRACKET || arg.type != LexemeType.DATE || funcEnd.type != LexemeType.RIGHT_BRACKET) {
                 throw new RuntimeException("Wrong function call syntax at: " + name + funcBeg.value + arg.value + funcEnd.value);
             }
-            result = AgeDefiner.Age(date(arg));
+            result = ageDefiner.Age(date(arg));
         }
         else if ("diff".equals(name)) {
             Lexeme funcBeg = lexemes.next();
@@ -200,7 +203,7 @@ public class LexemeAnalyser {
             if (funcBeg.type != LexemeType.LEFT_BRACKET || arg1.type != LexemeType.DATE || arg2.type != LexemeType.DATE || comma.type != LexemeType.COMMA || funcEnd.type != LexemeType.RIGHT_BRACKET) {
                 throw new RuntimeException("Wrong function call syntax at: " + name + funcBeg.value + arg1.value + comma.value + arg1.value + funcEnd.value);
             }
-            result = AgeDefiner.Diff(date(arg1), date(arg2));
+            result = ageDefiner.Diff(date(arg1), date(arg2));
         }
         return result;
     }
@@ -212,7 +215,7 @@ public class LexemeAnalyser {
         AgeTokenProvider atpVar = new AgeTokenProvider(userID);
         String expToken = atpVar.getTokenExpression(name);
         //lexemeAnalyze(token)
-        LexemeAnalyser la = new LexemeAnalyser(userID);
+        LexemeAnalyser la = new LexemeAnalyser(userID, timeZone);
         List<LexemeAnalyser.Lexeme> userDefinedLexemes = la.lexemeAnalyze(expToken);
         LexemeBuffer udfBuffer = new LexemeBuffer(userDefinedLexemes);
         result = expression(udfBuffer);

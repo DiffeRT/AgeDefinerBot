@@ -2,13 +2,19 @@ import java.util.Date;
 
 public class AgeDefiner {
 
-    public static AgeDuration Diff(Date date_2, Date date_1) {
-        int year2  = DateUtils.getYear(date_2);
-        int month2 = DateUtils.getMonth(date_2);
-        int day2   = DateUtils.getDay(date_2);
-        int year1  = DateUtils.getYear(date_1);
-        int month1 = DateUtils.getMonth(date_1);
-        int day1   = DateUtils.getDay(date_1);
+    private final String timeZone;
+
+    public AgeDefiner(String timeZone) {
+        this.timeZone = timeZone;
+    }
+
+    public AgeDuration Diff(Date date_2, Date date_1) {
+        int year2  = DateUtils.getYear(date_2, timeZone);
+        int month2 = DateUtils.getMonth(date_2, timeZone);
+        int day2   = DateUtils.getDay(date_2, timeZone);
+        int year1  = DateUtils.getYear(date_1, timeZone);
+        int month1 = DateUtils.getMonth(date_1, timeZone);
+        int day1   = DateUtils.getDay(date_1, timeZone);
 
         int days, months, years;
 
@@ -36,9 +42,8 @@ public class AgeDefiner {
         }
     }
 
-    public static AgeDuration Age(Date date) {
-        //TODO: Think about time zones. If server is run in one time zone, but client accessing from another one
-        Date localTMZDate = new Date();
-        return Diff(localTMZDate, date);
+    public AgeDuration Age(Date date) {
+        Date today = new Date();
+        return Diff(today, date);
     }
 }

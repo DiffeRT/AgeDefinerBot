@@ -1,6 +1,9 @@
-Age.config*
+Age.config
+Age.config.prod
+Age.config.test
 Age.jar
 _deploy.cmd
+Sensetive_Logs_Checks.txt
 db/
 .idea/
 out/

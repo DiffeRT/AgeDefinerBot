@@ -10,20 +10,23 @@ public class DateUtilsTest {
 
     @Test(description = "Check number of the day in the month", dataProvider = "getDayInput")
     public void testGetDay(Date input, int expected, String message) {
-        int result = DateUtils.getDay(input);
+        String timeZone = "GMT+03:00";
+        int result = DateUtils.getDay(input, timeZone);
         Assert.assertEquals(result, expected, message);
     }
 
     @Test(description = "Check number of the month", dataProvider = "getMonthInput")
     public void testGetMonth(Date input, int expected, String message) {
         //Expect numeration from the 1
-        int result = DateUtils.getMonth(input);
+        String timeZone = "GMT+03:00";
+        int result = DateUtils.getMonth(input, timeZone);
         Assert.assertEquals(result, expected, message);
     }
 
     @Test(description = "Check number of the year", dataProvider = "getYearInput")
     public void testGetYear(Date input, int expected, String message) {
-        int result = DateUtils.getYear(input);
+        String timeZone = "GMT+03:00";
+        int result = DateUtils.getYear(input, timeZone);
         Assert.assertEquals(result, expected, message);
     }
 

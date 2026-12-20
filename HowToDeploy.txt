@@ -1,0 +1,17 @@
+1) IDE
+Maven -> Age -> Plugins
+- assembly:single
+
+2) ProjectDir
+_deploy.cmd
+
+3) VPS
+sudo systemctl restart age
+
+
+_deploy.cmd:
+copy /y /v .\target\Age-1.0-SNAPSHOT-jar-with-dependencies.jar .\Age.jar
+scp -P XXXX Age.jar <user>@<Your_VPS_IP>:/opt/age_bot
+
+
+Before that, you'll need a VPS with Java set up and a systemd service template for the bot.

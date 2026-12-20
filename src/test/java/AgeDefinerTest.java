@@ -12,36 +12,45 @@ public class AgeDefinerTest {
 
     @Test(description = "Check Diff() function. Eq Classing and Boundary", dataProvider = "getEqClassesAndBounds")
     public void testDiffEqClassesAndBounds(Date dateEnd, Date dateStart, AgeDuration expected, String message) {
-        AgeDuration result = AgeDefiner.Diff(dateEnd, dateStart);
+        String timeZone = "GMT+03:00";
+        AgeDefiner ageDefiner = new AgeDefiner(timeZone);
+        AgeDuration result = ageDefiner.Diff(dateEnd, dateStart);
         Assert.assertEquals(result, expected, message);
     }
 
     @Test(description = "Check Diff() function month transitions", dataProvider = "getMonthTransitions")
     public void testDiffMonthTransitions(Date dateEnd, Date dateStart, AgeDuration expected, String message) {
-        AgeDuration result = AgeDefiner.Diff(dateEnd, dateStart);
+        String timeZone = "GMT+03:00";
+        AgeDefiner ageDefiner = new AgeDefiner(timeZone);
+        AgeDuration result = ageDefiner.Diff(dateEnd, dateStart);
         Assert.assertEquals(result, expected, message);
     }
 
     @Test(description = "Check Diff() function additional", dataProvider = "getAdditional")
     public void testDiffAdditional(Date dateEnd, Date dateStart, AgeDuration expected, String message) {
-        AgeDuration result = AgeDefiner.Diff(dateEnd, dateStart);
+        String timeZone = "GMT+03:00";
+        AgeDefiner ageDefiner = new AgeDefiner(timeZone);
+        AgeDuration result = ageDefiner.Diff(dateEnd, dateStart);
         Assert.assertEquals(result, expected, message);
     }
 
     @Test(description = "Check Age() function")
     public void testAge() {
+        String timeZone = "GMT+03:00";
+        AgeDefiner ageDefiner = new AgeDefiner(timeZone);
+
         Instant now = Instant.now();
 
         Date d = Date.from(now);
-        AgeDuration result = AgeDefiner.Age(d);
+        AgeDuration result = ageDefiner.Age(d);
         Assert.assertEquals(result, new AgeDuration(0, 0, 0, false), "Age(Today) == 0");
 
         Date before = Date.from(now.minus(Duration.ofDays(1)));
-        result = AgeDefiner.Age(before);
+        result = ageDefiner.Age(before);
         Assert.assertEquals(result, new AgeDuration(0, 0, 1, false), "Age(Today-1) == 1d");
 
         Date after = Date.from(now.plus(Duration.ofDays(1)));
-        result = AgeDefiner.Age(after);
+        result = ageDefiner.Age(after);
         Assert.assertEquals(result, new AgeDuration(0, 0, 1, true), "Age(Today+1) == -1d");
     }
 
@@ -125,7 +134,9 @@ public class AgeDefinerTest {
                 {Date.from(new GregorianCalendar(2016, Calendar.DECEMBER, 30).toInstant()), Date.from(new GregorianCalendar(2013, Calendar.JULY, 22).toInstant()),
                         new AgeDuration(3, 5, 8, false), "Diff(30.12.2016, 22.07.2013) == 3y 5m 8d"},
                 {Date.from(new GregorianCalendar(2022, Calendar.JUNE, 30).toInstant()), Date.from(new GregorianCalendar(2017, Calendar.FEBRUARY, 20).toInstant()),
-                        new AgeDuration(5, 4, 10, false), "Diff(30.06.2022, 20.02.2017) == 5y 4m 10d"}
+                        new AgeDuration(5, 4, 10, false), "Diff(30.06.2022, 20.02.2017) == 5y 4m 10d"}/*,
+                {Date.from(new GregorianCalendar(2022, Calendar.JUNE, 30).toInstant()), Date.from(new GregorianCalendar(2023, Calendar.MARCH, 1).toInstant()),
+                        new AgeDuration(5, 4, 10, false), "Diff(30.06.2022, 01.03.2023) == 8m 1d"}*/
         };
     }
 }
