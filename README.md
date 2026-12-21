@@ -10,8 +10,6 @@ The bot acts as a command interpreter and provides its own syntax for defining v
 
 ## Features, Syntax, and Examples
 
----
-
 1) Defining User Variables
 
 The general syntax is:
@@ -96,9 +94,7 @@ _-delete aDiff_ - Delete the variable aDiff
 
 _-delete -all_ - Delete all variables
 
-### Running Locally
-
----
+## Running Locally
 
 Before running the bot, you need to create your own bot on Telegram via [BotFather](https://t.me/BotFather) and obtain its token and username.
 The configuration file should have the following format:
