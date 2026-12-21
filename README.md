@@ -1,106 +1,110 @@
-# Telegram бот AgeDefiner на Java
+# 	AgeDefiner - A Java-Based Telegram Bot
 
-English version is [here](README.en.md)
+Russian version is [here](README.ru.md)
 
-[Бот](https://t.me/AgeDefinerBot) умеет вычислять продолжительность чего-то между двумя датами (например возраст или опыт работы и т.д.).
-Так же бот умеет производить арифмитические операции над этими величинами.
+[The bot](https://t.me/AgeDefinerBot) calculates the time span between two dates, such as a person's age or years of experience.
 
-Бот работает как интерпретатор команд. Поэтому с ним нужно общаться используя его синтаксис.
+It also supports arithmetic operations on time spans, allowing users to add and subtract them.
 
-## Описание возможностей и синтаксиса бота с примерами
+The bot acts as a command interpreter and provides its own syntax for defining variables, calling functions, and evaluating expressions.
+
+## Features, Syntax, and Examples
 
 ---
 
-1) Переменные задаются так
+1) Defining User Variables
 
-Общий случай:
+The general syntax is:
 
 > -config _VarName_ = _Expression_ -m"_Description_"
 
-- ***-config*** - ключевое слово, означающее что нужно создать пользовательскую переменную <br>
-- ***VarName*** - допустимое имя переменной (символы 'a..Z' и цифры) <br>
-- ***Expression*** - Любое допустимое выражение. Может содержать функции Age(), Diff() или пользовательские переменные.
-И арифмитические операции, например: Age() - Diff() + Variable. Определение описывается следующим образом:
+where
+- ***-config*** - a required keyword used to define a new user variable <br>
+- ***VarName*** - a valid variable name (letters and digits only) <br>
+- ***Expression*** - any valid expression consisting of calls to the Age() and Diff() functions, previously defined user variables, or a combination of these using arithmetic operators., e.g.: Age() - Diff() + Variable. Here is the grammar:
   - expression : factor ( ( '+' | '-' ) factor )*
   - factor     : var | func
   - func       : Age(date) | Diff(date, date)
   - var        : NAME
   - date       : dd.mm.yyyy
-- ***-m*** - опциональный ключ, сразу за ним должно следовать описание в кавычках и без пробелов ***"Description"***.
-Его цель описать смысл этого выражения именно для вас <br>
+- ***-m*** - an optional parameter that must be immediately followed by a description enclosed in double quotes, with no intervening whitespace. The description helps identify the purpose of the variable. <br>
 
-Примеры:
+Example:
 
->_-config Neo = Age(02.09.1964) -m"Возраст Киану Ривза"_ <br>
-_-config T800 = Age(30.07.1947) -m"Возраст Арнольда"_ <br>
-_-config aDiff = Diff(02.09.1964, 30.07.1947) -m"Разница между Шварцом и Киану"_
-   
-- ***Neo*** - это переменная. Регистр не имеет значения <br>
-- ***Age(02.09.1964)*** - функция (формат даты только dd.mm.yyyy) <br>
-- ***-m"Возраст Киану Ривза"*** - описание (опциональный параметр, обязательно в кавычках)
+> _-config Neo = Age(02.09.1964) -m"Keanu Reeves's age"_ <br>
+> _-config T800 = Age(30.07.1947) -m"Arnold Schwarzenegger's age"_ <br>
+> _-config aDiff = Diff(02.09.1964, 30.07.1947) -m"Age difference between Arnold and Keanu"_
 
-2) Можно вызывать переменные или функции
+- ***Neo*** is a variable name (case-insensitive)
+- ***Age(02.09.1964)*** is a function call (the date format is dd.mm.yyyy)
+- ***-m"Keanu Reeves's age"*** is the description (an optional parameter, must be in quotes)
 
-````
+2) Using Variables and Functions
+
+```
 > Neo
-Возраст Киану Ривза:
-  58 years 1 month 17 days //на момент 19.10.2022
-````
+Keanu Reeves's age:
+  58 years 1 month 17 days //as of 19.10.2022
+```
 
-````
+```
 > aDiff
-Разница между Шварцом и Киану:
+Age difference between Arnold and Keanu:
   17 years 1 month 3 days
-````
+```
 
-````
-> Diff(31.03.1999, 02.09.1964) -m"Возраст Киану на момент релиза Матрицы"
-Возраст Киану на момент релиза Матрицы:
+```
+> Diff(31.03.1999, 02.09.1964) -m"Age of Keanu Reeves on the Matrix release date"
+Age of Keanu Reeves on the Matrix release date:
   34 years 6 months 29 days
-````
-Доступные функции: Age(d1) и Diff(d2, d1). Age -> Diff(Now(), d1)
+```
 
-3) Можно складывать и вычитать
-````
-> Diff(11.11.1918, 28.07.1914) + Diff(02.09.1945, 01.09.1939) -m"Длительность мировых войн"
-Длительность мировых войн
+The available functions are Age(d1) and Diff(d1, d2), where Age(d1) is shorthand for Diff(Now(), d1).
+
+3) Adding and Subtracting Time Spans
+
+```
+> Diff(11.11.1918, 28.07.1914) + Diff(02.09.1945, 01.09.1939) -m"The combined duration of both world wars"
+The combined duration of both world wars
   10 years 3 months 15 days
-````
+```
 
-````
-> T800 - Neo -m"Разница между Шварцом и Киану"
-Разница между Шварцом и Киану:
-  17 years 1 months 3 days
-````
+```
+> T800 - Neo -m"Age difference between Arnold and Keanu"
+Age difference between Arnold and Keanu:
+  17 years 1 month 3 days
+```
 
-4) Поддерживается многострочный ввод
-````
+4) Multiline Input
+
+```
 > Neo
-> Diff(31.03.1999, 02.09.1964) -m"Возраст Киану на момент релиза Матрицы"
-Возраст Киану Ривза:
-  58 years 1 month 17 days //на момент 19.10.2022
-Возраст Киану на момент релиза Матрицы:
+> Diff(31.03.1999, 02.09.1964) -m"Keanu Reeves's age when The Matrix was released"
+Keanu Reeves's age:
+  58 years 1 month 17 days //as of 19.10.2022
+Keanu Reeves's age when The Matrix was released
   34 years 6 months 29 days
-````
+```
 
-5) Дополнительные возможности
+5) Additional Commands
 
-_-show Neo_ - показать ключ Neo
-   
-_-show_ - показать все ключи
+_-show Neo_ - Show the value of Neo
 
-_-delete aDiff_ - удалить ключ aDiff
+_-show_ - Show all variables
 
-_-delete -all_ - удалить все ключи
+_-delete aDiff_ - Delete the variable aDiff
 
-## Локальный запуск
+_-delete -all_ - Delete all variables
+
+### Running Locally
 
 ---
 
-Для создания тестового бота нужно обратиться к [BotFather](https://t.me/BotFather) и получить от него токен и userName бота.
-Конфигурационный файл имеет следующий вид
+Before running the bot, you need to create your own bot on Telegram via [BotFather](https://t.me/BotFather) and obtain its token and username.
+The configuration file should have the following format:
 
-````
+```
 BOT_USER_NAME = <BotUserName>
 BOT_TOKEN = <Token>
-````
+BASE_TIME_ZONE = <Your time zone in the format: GMT+03:00>
+```
